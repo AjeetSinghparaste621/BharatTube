@@ -1,1 +1,166 @@
 
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BharatTube - India's Video Platform</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#0f0f0f;
+ color:white;
+}
+header{
+ background:#181818;
+ padding:14px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.logo{
+ font-size:23px;
+ font-weight:bold;
+ color:#ff3030;
+}
+.search{
+ padding:10px;
+ border-radius:20px;
+ border:1px solid #555;
+ background:#292929;
+ color:white;
+ width:45%;
+}
+button{
+ background:#ff3030;
+ color:white;
+ border:0;
+ padding:10px 15px;
+ border-radius:20px;
+ cursor:pointer;
+}
+nav{
+ display:flex;
+ gap:20px;
+ padding:15px;
+ overflow:auto;
+ background:#181818;
+}
+nav a{
+ color:white;
+ text-decoration:none;
+ white-space:nowrap;
+}
+h3{padding-left:15px}
+.videos{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:15px;
+ padding:15px;
+}
+.card{
+ background:#202020;
+ border-radius:10px;
+ overflow:hidden;
+}
+.card video{
+ width:100%;
+ aspect-ratio:16/9;
+ background:#333;
+}
+.info{padding:10px}
+.info h4{margin:5px 0}
+.info p{color:#aaa;font-size:12px}
+#upload{
+ display:none;
+}
+@media(max-width:700px){
+ .videos{grid-template-columns:1fr}
+ .search{width:38%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">🇮🇳 BharatTube</div>
+<input class="search" id="search"
+placeholder="Search videos..." oninput="searchVideos()">
+<button onclick="document.getElementById('upload').click()">
++ Upload
+</button>
+<input type="file" id="upload" accept="video/*"
+onchange="uploadVideo(event)">
+</header>
+
+<nav>
+<a href="#">🏠 Home</a>
+<a href="#">🔥 Trending</a>
+<a href="#">🎵 Music</a>
+<a href="#">🎮 Gaming</a>
+<a href="#">📚 Education</a>
+<a href="#">🙏 Bhakti</a>
+</nav>
+
+<h3>🔥 Explore Videos</h3>
+
+<div class="videos" id="videoList">
+
+<div class="card">
+<video controls poster="" preload="none"></video>
+<div class="info">
+<h4>Welcome to BharatTube 🇮🇳</h4>
+<p>BharatTube Official • Welcome</p>
+</div>
+</div>
+
+</div>
+
+<script>
+
+function uploadVideo(event){
+ const file=event.target.files[0];
+ if(!file)return;
+
+ const url=URL.createObjectURL(file);
+
+ const card=document.createElement("div");
+ card.className="card";
+
+ card.innerHTML=`
+ <video controls></video>
+ <div class="info">
+ <h4></h4>
+ <p>Uploaded on BharatTube</p>
+ </div>
+ `;
+
+ card.querySelector("video").src=url;
+ card.querySelector("h4").textContent=file.name;
+
+ document.getElementById("videoList")
+ .prepend(card);
+}
+
+function searchVideos(){
+ const value=document.getElementById("search")
+ .value.toLowerCase();
+
+ document.querySelectorAll(".card").forEach(card=>{
+ card.style.display=
+ card.innerText.toLowerCase().includes(value)
+ ? "" : "none";
+ });
+}
+
+</script>
+
+</body>
+</html>
